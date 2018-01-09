@@ -1,5 +1,5 @@
 * [[Installation|installation]]
-* [[Getting Started|api]]
+* [[Getting Started|started]]
 * [[Documentation|documentation]]
 * [[Platform Support|platform-support]]
 * [[Cast Integration|cast-integration]]
