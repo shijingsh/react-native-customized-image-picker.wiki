@@ -1,8 +1,3 @@
 * [[Installation|installation]]
 * [[Getting Started|started]]
 * [[Documentation|documentation]]
-* [[Platform Support|platform-support]]
-* [[Cast Integration|cast-integration]]
-* [[Car Integration|car-integration]]
-* [[Background Mode|background-mode]]
-* [[Build Preferences|build-preferences]]
