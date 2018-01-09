@@ -1,123 +1,75 @@
-## Installing
-Install the module from NPM
-```
-npm install --save react-native-track-player
-```
 
-After installing it, you will need to link it.
+## Install
 
-## Automatic Link
-Run the command below and the module will be automatically linked
 ```
-react-native link
+npm i react-native-customized-image-picker --save
+react-native link react-native-customized-image-picker
 ```
 
-This is the easiest way to link it, but if it doesn't work, follow the manual instructions below
+#### Post-install steps
 
-## Manual Link
-### Android
-Edit the following files:
+##### android
 
-**android/app/build.gradle**
-```diff
-dependencies {
-    ...
-    compile "com.facebook.react:react-native:+"  // From node_modules
-+   compile project(':react-native-track-player')
-}
+in AndroidManifest.xml add follow:
+
+```html
+        <uses-permission android:name="android.permission.CAMERA" />
+        <uses-feature android:name="android.hardware.camera" android:required="true"/>
+        <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
-
-**android/settings.gradle**
-```diff
-...
-include ':app'
-+include ':react-native-track-player'
-+project(':react-native-track-player').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-track-player/android')
-```
-
-**android/app/src/main/java/** *your app's package* **/MainApplication.java**
-```diff
-// ...
-
-+import guichaguri.trackplayer.TrackPlayer;
-
-public class MainApplication extends Application implements ReactApplication {
-    // ...
-
-    @Override
-    protected List<ReactPackage> getPackages() {
-        return Arrays.<ReactPackage>asList(
-+           new TrackPlayer(),
-            new MainReactPackage()
-        );
-    }
-
-    // ...
-  }
-```
-
+                
 ### iOS
+  - thinks to : https://github.com/ivpusic/react-native-image-crop-picker
+#### Step 1:
 
-// TODO
+In Xcode open Info.plist and add string key `NSPhotoLibraryUsageDescription` with value that describes why you need access to user photos. More info here https://forums.developer.apple.com/thread/62229. Depending on what features you use, you also may need `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys.
 
-### Windows
+#### Step 2:
 
-1. Open your app in Visual Studio
-2. Add `node_modules/react-native-track-player/windows/RNTrackPlayer/RNTrackPlayer.csproj` as an "existing project" in Visual Studio
-3. Add it as a reference in your app
-4. Update `MainPage.cs` with the following additions:
+##### Cocoapods (Highly recommended)
 
-```diff
-// ...
-+using TrackPlayer;
-
-// ...
-    class MainPage : ReactPage
-    {
-        // ...
-
-        public override List<IReactPackage> Packages
-        {
-            get
-            {
-                return new List<IReactPackage>
-                {
-                    new MainReactPackage(),
-+                   new TrackPlayerPackage(),
-                };
-            }
-        }
-
-        // ...
-    }
-}
+```
+cd ios
+pod init
 ```
 
-For more details (and screenshots), follow the [official linking guide](https://github.com/Microsoft/react-native-windows/blob/master/docs/LinkingLibrariesWindows.md).
+After this you have to add pod dependencies to `Podfile`. Open `Podfile` with your editor, and add or adjust example configuration:
 
-## Building
-### Android
-To build your app on Android, you will need to make sure the Google Play Services SDK is installed.
+```
+platform :ios, '8.0'
 
-Open the Android SDK Manager, go to the "Extras" section and install "Google Play services"
-
-## Unstable
-If you want to try the latest features, you can install the module directly from GitHub using:
-
-```js
-npm install --save react-native-kit/react-native-track-player#dev
+target '<your_project_name>' do
+    pod 'RSKImageCropper'
+    pod 'QBImagePickerController'
+end
 ```
 
-To update it, run the same command again.
+After this run:
 
-Note: You don't need to link the module after updating it.
+```
+pod install
+```
 
-## Troubleshooting
+##### Manual
 
-#### iOS: `library not found for -lswiftCoreAudio for architecture x86_64`
-Because the iOS module uses Swift, if the user is using a standard react-native application they'll need to add support for Swift in the project. This can be easily by adding a swift file to the Xcode project -- could be called `dummy.swift` and saying yes when prompted if you'd like to generate a bridging header.
+- Drag and drop the ios/ImageCropPickerSDK folder to your xcode project. (Make sure Copy items if needed IS ticked)
+- Click on project General tab
+  - Under `Deployment Info` set `Deployment Target` to `8.0`
+  - Under `Embedded Binaries` click `+` and add `RSKImageCropper.framework` and `QBImagePicker.framework`
 
-![Importing Swift](https://developer.apple.com/library/content/documentation/Swift/Conceptual/BuildingCocoaApps/Art/bridgingheader_2x.png)
 
-## Next
-You can choose the build preferences for your app using `track-player.json`. See more [[here|build-preferences]].
+
+In Xcode open Info.plist and add string key `NSPhotoLibraryUsageDescription` with value that describes why do you need access to user photos. More info here https://forums.developer.apple.com/thread/62229. Depending on what features you use, you also may need `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys.
+
+###### cocoapods users
+
+- Add `platform :ios, '8.0'` to Podfile (!important)
+- Add `pod 'RSKImageCropper'` and `pod 'QBImagePickerController'` to Podfile
+
+###### non-cocoapods users
+
+- Drag and drop the ios/ImageCropPickerSDK folder to your xcode project. (Make sure Copy items if needed IS ticked)
+- Click on project General tab
+  - Under `Deployment Info` set `Deployment Target` to `8.0`
+  - Under `Embedded Binaries` click `+` and add `RSKImageCropper.framework` and `QBImagePicker.framework`
